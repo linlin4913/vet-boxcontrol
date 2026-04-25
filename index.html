@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>BOX CONTROL | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Login Page Styles */
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: #f5f5f5;
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .login-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e67e22, #f39c12);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .login-header p {
+      color: #666;
+      margin-top: 8px;
+      font-size: 0.85rem;
+    }
+
+    .input-group-login {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group-login label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #e67e22;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group-login input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 1rem;
+      border: 2px solid #ddd;
+      background: white;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .input-group-login input:focus {
+      outline: none;
+      border-color: #e67e22;
+      box-shadow: 0 0 0 3px rgba(230,126,34,0.2);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(95deg, #e67e22, #d35400);
+      border: none;
+      border-radius: 3rem;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px #e67e22;
+    }
+
+    .error-msg {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 12px;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    /* Main App Styles (hidden until login) */
+    .dashboard {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: none;
+      padding-bottom: 80px; /* Space for sticky footer */
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    body.dashboard-active {
+      padding: 28px 24px 0 24px;
+      display: block;
+      position: relative;
+    }
+
+    .header-card {
+      background: #f5f5f5;
+      border-radius: 2rem;
+      padding: 1.2rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      border: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .title-section h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #e67e22, #f39c12);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-section p {
+      color: #666;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .logout-btn {
+      background: #e67e22;
+      border: none;
+      border-radius: 40px;
+      padding: 10px 24px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logout-btn:hover {
+      background: #d35400;
+    }
+
+    .stock-summary {
+      background: #e67e22;
+      padding: 8px 24px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .stock-summary span i {
+      margin-right: 6px;
+    }
+
+    .three-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 380px;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .form-card {
+      background: #f5f5f5;
+      border-radius: 1.8rem;
+      box-shadow: 0 20px 32px -12px rgba(0,0,0,0.1);
+      padding: 1.6rem 1.5rem;
+      transition: all 0.2s;
+      border: 1px solid #e0e0e0;
+    }
+
+    .form-card h3 {
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 16px;
+    }
+
+    .add-stock-card h3 {
+      border-left: 5px solid #e67e22;
+      color: #e67e22;
+    }
+
+    .sell-card h3 {
+      border-left: 5px solid #e67e22;
+      color: #e67e22;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      flex: 1;
+      min-width: 120px;
+    }
+    .input-group label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #e67e22;
+      letter-spacing: 0.5px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 1.2rem;
+      border: 1.5px solid #ddd;
+      background: white;
+      font-family: 'Inter', monospace;
+      font-weight: 500;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      color: #333;
+    }
+    .input-group input:focus, .input-group select:focus {
+      border-color: #e67e22;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(230,126,34,0.2);
+    }
+
+    .box-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+      gap: 12px;
+      background: #fff;
+      padding: 16px 14px;
+      border-radius: 1.5rem;
+      margin: 16px 0;
+      border: 1px solid #e0e0e0;
+    }
+    .box-item {
+      background: #fafafa;
+      border-radius: 1.2rem;
+      padding: 6px 6px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      border: 1px solid #eee;
+    }
+    .box-item .letter {
+      font-weight: 800;
+      font-size: 1rem;
+      background: #ffe8d6;
+      display: inline-block;
+      width: 36px;
+      border-radius: 40px;
+      line-height: 30px;
+      margin-bottom: 6px;
+      color: #e67e22;
+    }
+    .box-item input {
+      width: 100%;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 40px;
+      font-weight: 600;
+      border: 1px solid #ddd;
+      background: white;
+    }
+
+    .btn-add-modern {
+      background: linear-gradient(95deg, #e67e22, #d35400);
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 3rem;
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 10px 18px -10px #e67e2260;
+      margin-top: 12px;
+    }
+    .btn-add-modern:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(95deg, #d35400, #b84300);
+      box-shadow: 0 16px 22px -12px #e67e2290;
+    }
+
+    .stock-panel {
+      background: #f5f5f5;
+      border-radius: 1.8rem;
+      padding: 1.4rem;
+      box-shadow: 0 20px 32px -12px rgba(0,0,0,0.1);
+      border: 1px solid #e0e0e0;
+      height: fit-content;
+      position: sticky;
+      top: 24px;
+    }
+    .stock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.2rem;
+      border-bottom: 2px dashed #ddd;
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stock-header h3 {
+      font-weight: 700;
+      color: #e67e22;
+    }
+    .reset-stock-btn {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #666;
+    }
+    .reset-stock-btn:hover {
+      background: #dc2626;
+      color: white;
+      border-color: #dc2626;
+    }
+    .stock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stock-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 8px 12px;
+      border-radius: 1.2rem;
+      border: 1px solid #eee;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stock-letter {
+      font-weight: 800;
+      background: #ffe8d6;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      color: #e67e22;
+    }
+    .stock-info {
+      flex: 1;
+      margin-left: 8px;
+    }
+    .stock-qty {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #e67e22;
+    }
+    .stock-label {
+      font-size: 0.65rem;
+      color: #999;
+    }
+    .inventory-total {
+      background: linear-gradient(135deg, #e67e22, #f39c12);
+      border-radius: 1.2rem;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    .inventory-total span:first-child {
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .inventory-total .total-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .table-section {
+      background: #f5f5f5;
+      border-radius: 1.8rem;
+      padding: 1rem 0 1rem 0;
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.08);
+      overflow: hidden;
+      margin-top: 12px;
+      margin-bottom: 30px;
+      border: 1px solid #e0e0e0;
+    }
+    .table-header-tools {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 1.5rem 0.8rem 1.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .table-header-tools h3 {
+      font-weight: 600;
+      color: #e67e22;
+    }
+    .clear-log-btn {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #666;
+    }
+    .clear-log-btn:hover {
+      background: #dc2626;
+      color: white;
+      border-color: #dc2626;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      padding: 0 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th {
+      background: #e67e22;
+      color: white;
+      padding: 12px 6px;
+      font-weight: 600;
+    }
+    td {
+      padding: 10px 6px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+      color: #333;
+    }
+    .badge-add {
+      background: #e0f2e7;
+      color: #e67e22;
+    }
+    .badge-sell {
+      background: #fee2e2;
+      color: #e67e22;
+    }
+    .badge-total {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-weight: 700;
+    }
+
+    /* STICKY FOOTER STYLES */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(26, 26, 46, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(230,126,34,0.3);
+      padding: 10px 24px;
+      text-align: center;
+      z-index: 1000;
+      transition: all 0.2s ease;
+      box-shadow: 0 -8px 25px -5px rgba(0,0,0,0.2);
+    }
+    
+    .sticky-footer .footer-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.75rem;
+    }
+    
+    .sticky-footer .system-info {
+      color: #ccc;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    
+    .sticky-footer .powered-by {
+      background: rgba(230,126,34,0.15);
+      padding: 5px 16px;
+      border-radius: 40px;
+      color: #f39c12;
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(4px);
+    }
+    
+    .sticky-footer .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,0,0,0.3);
+      padding: 4px 12px;
+      border-radius: 30px;
+      color: #e67e22;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    
+    .sticky-footer .live-badge i {
+      font-size: 0.6rem;
+      color: #10b981;
+    }
+    
+    /* Additional spacing to prevent content hiding under fixed footer */
+    body.dashboard-active .dashboard {
+      padding-bottom: 70px;
+    }
+    
+    .shift-buttons {
+      display: flex;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .shift-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 40px;
+      border: 2px solid #ddd;
+      background: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #666;
+    }
+    .shift-btn.active {
+      background: #e67e22;
+      border-color: #e67e22;
+      color: white;
+    }
+
+    @media (max-width: 1100px) {
+      .three-columns {
+        grid-template-columns: 1fr 1fr;
+      }
+      .stock-panel {
+        grid-column: span 2;
+        position: static;
+      }
+    }
+    @media (max-width: 750px) {
+      .three-columns {
+        grid-template-columns: 1fr;
+      }
+      .stock-panel {
+        grid-column: span 1;
+      }
+      body.dashboard-active {
+        padding: 16px 16px 0 16px;
+      }
+      .sticky-footer .footer-content {
+        justify-content: center;
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div class="login-container" id="loginContainer">
+    <div class="login-card">
+      <div class="login-header">
+        <h1><i class="fas fa-boxes"></i> BOX CONTROL</h1>
+        <p>Inventory & Production Tracker</p>
+      </div>
+      <div class="error-msg" id="errorMsg">
+        <i class="fas fa-exclamation-circle"></i> Invalid username or password
+      </div>
+      <div class="input-group-login">
+        <label><i class="fas fa-user"></i> Username</label>
+        <input type="text" id="username" placeholder="Enter username" autocomplete="off">
+      </div>
+      <div class="input-group-login">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+      </div>
+      <button class="login-btn" id="loginBtn">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="dashboard" id="dashboard">
+    <div class="header-card">
+      <div class="title-section">
+        <h1><i class="fas fa-boxes"></i> BOX CONTROL</h1>
+        <p>Add stock · Sell with Morning/Night shifts · Live inventory</p>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <div class="stock-summary" id="globalStockSummary">
+          <span><i class="fas fa-cubes"></i> Total Stock: <strong id="totalStockValue">0</strong></span>
+          <span><i class="fas fa-history"></i> Transactions: <span id="entriesCount">0</span></span>
+        </div>
+        <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+    </div>
+
+    <div class="three-columns">
+      <!-- ADD STOCK SECTION -->
+      <div class="form-card add-stock-card">
+        <h3><i class="fas fa-plus-circle"></i> 📦 ADD STOCK</h3>
+        <div class="input-row">
+          <div class="input-group"><label><i class="far fa-calendar-alt"></i> Date</label><input type="date" id="addDate"></div>
+          <div class="input-group"><label><i class="fas fa-clock"></i> Shift</label><select id="addShift"><option value="Morning">🌅 Morning</option><option value="Night">🌙 Night</option></select></div>
+        </div>
+        <div class="box-grid" id="addBoxGrid"></div>
+        <div class="input-group"><label><i class="fas fa-tag"></i> Reference (Optional)</label><input type="text" id="addRef" placeholder="e.g., Production batch #"></div>
+        <button class="btn-add-modern" id="addStockBtn"><i class="fas fa-plus-circle"></i> Add to Stock</button>
+      </div>
+
+      <!-- SELL SECTION with 2 SHIFTS -->
+      <div class="form-card sell-card">
+        <h3><i class="fas fa-tag"></i> 🛒 SELL</h3>
+        <div class="input-row">
+          <div class="input-group"><label><i class="far fa-calendar-alt"></i> Date</label><input type="date" id="sellDate"></div>
+        </div>
+        <div style="margin-bottom: 12px;">
+          <label style="font-size:0.7rem; font-weight:700; color:#e67e22; display:block; margin-bottom:6px;"><i class="fas fa-clock"></i> SELECT SHIFT</label>
+          <div class="shift-buttons">
+            <button class="shift-btn" data-shift="Morning">🌅 Morning Shift</button>
+            <button class="shift-btn" data-shift="Night">🌙 Night Shift</button>
+          </div>
+        </div>
+        <div class="box-grid" id="sellBoxGrid"></div>
+        <div class="input-group"><label><i class="fas fa-receipt"></i> Invoice/Customer</label><input type="text" id="sellRef" placeholder="e.g., Customer name or Order #"></div>
+        <button class="btn-add-modern btn-sell-modern" id="sellBtn"><i class="fas fa-shopping-cart"></i> Process Sale</button>
+      </div>
+
+      <!-- STOCK PANEL -->
+      <div class="stock-panel">
+        <div class="stock-header">
+          <h3><i class="fas fa-warehouse"></i> Current Inventory</h3>
+          <button class="reset-stock-btn" id="resetStockBtn"><i class="fas fa-sync-alt"></i> Reset all stock</button>
+        </div>
+        <div id="stockContainer" class="stock-list"></div>
+        <div class="inventory-total" id="inventoryTotalBox">
+          <span><i class="fas fa-calculator"></i> TOTAL BOXES</span>
+          <span class="total-number" id="inventoryTotalCount">0</span>
+        </div>
+        <div style="margin-top: 12px; font-size: 11px; background: #fff; padding: 12px; border-radius: 20px; color: #666; border: 1px solid #eee;">
+          <i class="fas fa-info-circle"></i> <strong style="color:#e67e22;">Quick actions:</strong><br>
+          • Click <strong>Update</strong> to set exact stock count<br>
+          • Use <strong>Sell</strong> button for quick sales
+        </div>
+      </div>
+    </div>
+
+    <div class="table-section">
+      <div class="table-header-tools">
+        <h3><i class="fas fa-history"></i> Transaction History</h3>
+        <button class="clear-log-btn" id="clearHistoryBtn"><i class="fas fa-trash-alt"></i> Clear all history</button>
+      </div>
+      <div class="table-wrapper">
+        <table id="historyTable">
+          <thead>
+            <tr><th>Date</th><th>Type</th><th>Shift</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>L</th><th>Reference</th><th>Total</th></tr>
+          </thead>
+          <tbody id="historyTbody"><tr><td colspan="11" style="text-align:center; color:#999;">✨ No transactions yet. Add stock or sell boxes ✨</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY FOOTER - Always visible while scrolling -->
+  <div class="sticky-footer" id="stickyFooter" style="display: none;">
+    <div class="footer-content">
+      <div class="system-info">
+        <span><i class="fas fa-database"></i> Local storage | Auto-save</span>
+        <span class="live-badge"><i class="fas fa-circle"></i> Live Inventory Sync</span>
+      </div>
+      <div class="powered-by">
+        <i class="fas fa-crown"></i> Powered by SANN_Management_Information_System
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let stock = { A: 0, B: 0, C: 0, D: 0, E: 0, L: 0 };
+    let transactions = [];
+    let selectedSellShift = "Morning";
+    let isLoggedIn = false;
+
+    // Login credentials
+    const VALID_USERNAME = "SANN";
+    const VALID_PASSWORD = "0967080093";
+
+    function saveAllData() {
+      if (isLoggedIn) {
+        localStorage.setItem("boxcontrol_data", JSON.stringify({ stock, transactions }));
+      }
+    }
+
+    function loadAllData() {
+      const raw = localStorage.getItem("boxcontrol_data");
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed.stock) stock = parsed.stock;
+          if (parsed.transactions) transactions = parsed.transactions;
+        } catch(e) { console.warn(e); }
+      }
+      const defaults = { A:0, B:0, C:0, D:0, E:0, L:0 };
+      for (let k in defaults) if (stock[k] === undefined) stock[k] = defaults[k];
+    }
+
+    function renderStockPanel() {
+      const container = document.getElementById("stockContainer");
+      if (!container) return;
+      const letters = ['A','B','C','D','E','L'];
+      container.innerHTML = '';
+      for (let l of letters) {
+        const qty = stock[l] || 0;
+        const div = document.createElement('div');
+        div.className = 'stock-item';
+        div.innerHTML = `
+          <div class="stock-letter">${l}</div>
+          <div class="stock-info">
+            <div class="stock-qty" id="stock-qty-${l}">${qty}</div>
+            <div class="stock-label">boxes in stock</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="number" id="stock-input-${l}" class="stock-quantity-input" value="${qty}" min="0" step="1" style="width:70px; padding:6px; border-radius:30px; border:1px solid #ddd; background:white; text-align:center;">
+            <button class="update-stock-btn" data-type="${l}" style="background:#e67e22; color:white; border:none; padding:6px 12px; border-radius:30px; cursor:pointer;">Update</button>
+            <button class="quick-sell-btn" data-type="${l}" style="background:#e67e22; color:white; border:none; padding:6px 12px; border-radius:30px; cursor:pointer;">Sell</button>
+          </div>
+        `;
+        container.appendChild(div);
+      }
+
+      document.querySelectorAll('.update-stock-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-type');
+          const inputEl = document.getElementById(`stock-input-${type}`);
+          let newQty = parseInt(inputEl.value, 10);
+          if (!isNaN(newQty) && newQty >= 0) {
+            const oldQty = stock[type];
+            const diff = newQty - oldQty;
+            stock[type] = newQty;
+            updateStockUIandSave();
+            if (diff !== 0) {
+              addTransaction({
+                date: new Date().toISOString().slice(0,10),
+                type: "MANUAL",
+                shift: diff > 0 ? "➕ Add" : "➖ Remove",
+                [type]: Math.abs(diff),
+                reference: `Manual ${diff > 0 ? 'addition' : 'removal'} (${diff > 0 ? '+' : ''}${diff})`,
+                isAdd: diff > 0,
+                isSell: false
+              });
+            }
+          } else {
+            alert("Enter a valid number (0 or greater)");
+            document.getElementById(`stock-input-${type}`).value = stock[type];
+          }
+        });
+      });
+
+      document.querySelectorAll('.quick-sell-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-type');
+          let qtyToSell = prompt(`How many ${type} boxes to sell?`, "1");
+          qtyToSell = parseInt(qtyToSell, 10);
+          if (!isNaN(qtyToSell) && qtyToSell > 0) {
+            if (stock[type] >= qtyToSell) {
+              const shift = prompt("Shift for this sale? (Morning/Night)", "Morning");
+              if (shift && (shift.toLowerCase() === 'morning' || shift.toLowerCase() === 'night')) {
+                stock[type] -= qtyToSell;
+                updateStockUIandSave();
+                addTransaction({
+                  date: new Date().toISOString().slice(0,10),
+                  type: "SALE",
+                  shift: shift.charAt(0).toUpperCase() + shift.slice(1).toLowerCase(),
+                  [type]: qtyToSell,
+                  reference: `Quick sale - ${type} x${qtyToSell}`,
+                  isAdd: false,
+                  isSell: true
+                });
+              } else {
+                alert("Invalid shift. Use Morning or Night.");
+              }
+            } else alert(`❌ Not enough stock! Only ${stock[type]} available.`);
+          } else if (qtyToSell !== null) alert("Enter a valid positive number.");
+        });
+      });
+
+      updateSummaryStats();
+      updateInventoryTotal();
+    }
+
+    function updateInventoryTotal() {
+      const total = (stock.A || 0) + (stock.B || 0) + (stock.C || 0) + (stock.D || 0) + (stock.E || 0) + (stock.L || 0);
+      const totalElement = document.getElementById("inventoryTotalCount");
+      if (totalElement) totalElement.innerText = total;
+    }
+
+    function addTransaction(entry) {
+      const fullEntry = {
+        date: entry.date,
+        type: entry.type,
+        shift: entry.shift,
+        A: entry.A || 0,
+        B: entry.B || 0,
+        C: entry.C || 0,
+        D: entry.D || 0,
+        E: entry.E || 0,
+        L: entry.L || 0,
+        reference: entry.reference || "-",
+        isAdd: entry.isAdd,
+        isSell: entry.isSell
+      };
+      transactions.unshift(fullEntry);
+      saveAllData();
+      renderHistoryTable();
+      updateSummaryStats();
+    }
+
+    function updateStockUIandSave() {
+      for (let key of ['A','B','C','D','E','L']) {
+        const span = document.getElementById(`stock-qty-${key}`);
+        if (span) span.innerText = stock[key] || 0;
+        const input = document.getElementById(`stock-input-${key}`);
+        if (input) input.value = stock[key] || 0;
+      }
+      updateSummaryStats();
+      updateInventoryTotal();
+      saveAllData();
+    }
+
+    function updateSummaryStats() {
+      const totalStock = (stock.A||0)+(stock.B||0)+(stock.C||0)+(stock.D||0)+(stock.E||0)+(stock.L||0);
+      document.getElementById("totalStockValue").innerText = totalStock;
+      document.getElementById("entriesCount").innerText = transactions.length;
+    }
+
+    function renderHistoryTable() {
+      const tbody = document.getElementById("historyTbody");
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      if (transactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding: 36px; color:#999;">📭 No transactions yet. Add stock or sell boxes.</td></tr>';
+        return;
+      }
+      for (let tx of transactions) {
+        const row = tbody.insertRow();
+        const total = (tx.A + tx.B + tx.C + tx.D + tx.E + tx.L);
+        const typeDisplay = tx.type === "SALE" ? "🛒 SALE" : (tx.type === "MANUAL" ? "✏️ MANUAL" : "📦 ADD STOCK");
+        const badgeClass = tx.isSell ? "badge-sell" : (tx.isAdd ? "badge-add" : "badge-add");
+        row.innerHTML = `
+          <td>${escapeHtml(tx.date)}</td>
+          <td><span class="badge-total ${badgeClass}" style="padding:2px 10px;">${typeDisplay}</span></td>
+          <td>${escapeHtml(tx.shift)}</td>
+          <td>${tx.A || 0}</td>
+          <td>${tx.B || 0}</td>
+          <td>${tx.C || 0}</td>
+          <td>${tx.D || 0}</td>
+          <td>${tx.E || 0}</td>
+          <td>${tx.L || 0}</td>
+          <td style="max-width:180px; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(tx.reference)}</td>
+          <td><span class="badge-total ${badgeClass}">${total}</span></td>
+        `;
+      }
+    }
+
+    function escapeHtml(str) { if(!str) return ''; return String(str).replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    function addStock() {
+      const dateVal = document.getElementById("addDate").value;
+      if (!dateVal) { alert("❌ Please pick a date"); return; }
+      const shiftVal = document.getElementById("addShift").value;
+      const getBox = (id) => { let v = parseInt(document.getElementById(`add_box_${id}`).value, 10); return isNaN(v) ? 0 : Math.max(0, v); };
+      const A = getBox('A'), B = getBox('B'), C = getBox('C'), D = getBox('D'), E = getBox('E'), L = getBox('L');
+      
+      if (A===0 && B===0 && C===0 && D===0 && E===0 && L===0) {
+        if (!confirm("All quantities are ZERO. Record anyway?")) return;
+      }
+      
+      stock.A += A; stock.B += B; stock.C += C; stock.D += D; stock.E += E; stock.L += L;
+      
+      addTransaction({
+        date: dateVal,
+        type: "ADD STOCK",
+        shift: shiftVal,
+        A, B, C, D, E, L,
+        reference: document.getElementById("addRef").value.trim() || "-",
+        isAdd: true,
+        isSell: false
+      });
+      
+      renderStockPanel();
+      updateSummaryStats();
+      
+      ['A','B','C','D','E','L'].forEach(id => document.getElementById(`add_box_${id}`).value = '');
+      document.getElementById('addRef').value = '';
+      
+      const btn = document.getElementById("addStockBtn");
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> Stock Added!';
+      setTimeout(() => { btn.innerHTML = originalHtml; }, 1000);
+    }
+
+    function sellStock() {
+      const dateVal = document.getElementById("sellDate").value;
+      if (!dateVal) { alert("❌ Please pick a date"); return; }
+      
+      const getBox = (id) => { let v = parseInt(document.getElementById(`sell_box_${id}`).value, 10); return isNaN(v) ? 0 : Math.max(0, v); };
+      const A = getBox('A'), B = getBox('B'), C = getBox('C'), D = getBox('D'), E = getBox('E'), L = getBox('L');
+      
+      if (A===0 && B===0 && C===0 && D===0 && E===0 && L===0) {
+        alert("❌ Please enter at least one quantity to sell");
+        return;
+      }
+      
+      const errors = [];
+      if (A > (stock.A||0)) errors.push(`A: need ${A}, have ${stock.A}`);
+      if (B > (stock.B||0)) errors.push(`B: need ${B}, have ${stock.B}`);
+      if (C > (stock.C||0)) errors.push(`C: need ${C}, have ${stock.C}`);
+      if (D > (stock.D||0)) errors.push(`D: need ${D}, have ${stock.D}`);
+      if (E > (stock.E||0)) errors.push(`E: need ${E}, have ${stock.E}`);
+      if (L > (stock.L||0)) errors.push(`L: need ${L}, have ${stock.L}`);
+      
+      if (errors.length > 0) {
+        alert(`❌ Insufficient stock:\n${errors.join('\n')}`);
+        return;
+      }
+      
+      stock.A -= A; stock.B -= B; stock.C -= C; stock.D -= D; stock.E -= E; stock.L -= L;
+      
+      addTransaction({
+        date: dateVal,
+        type: "SALE",
+        shift: selectedSellShift,
+        A, B, C, D, E, L,
+        reference: document.getElementById("sellRef").value.trim() || "-",
+        isAdd: false,
+        isSell: true
+      });
+      
+      renderStockPanel();
+      updateSummaryStats();
+      
+      ['A','B','C','D','E','L'].forEach(id => document.getElementById(`sell_box_${id}`).value = '');
+      document.getElementById('sellRef').value = '';
+      
+      const btn = document.getElementById("sellBtn");
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> Sale Recorded!';
+      setTimeout(() => { btn.innerHTML = originalHtml; }, 1000);
+    }
+
+    function resetStock() {
+      if (confirm("⚠️ Reset ALL stock to ZERO? All transaction history remains.")) {
+        stock = { A:0, B:0, C:0, D:0, E:0, L:0 };
+        renderStockPanel();
+        updateSummaryStats();
+        saveAllData();
+      }
+    }
+
+    function clearHistory() {
+      if (transactions.length === 0) { alert("No history to clear"); return; }
+      if (confirm("🗑️ Delete ALL transaction history? Stock will NOT be affected.")) {
+        transactions = [];
+        renderHistoryTable();
+        updateSummaryStats();
+        saveAllData();
+      }
+    }
+
+    function buildBoxGrids() {
+      const addContainer = document.getElementById("addBoxGrid");
+      if (addContainer) {
+        const letters = ['A','B','C','D','E','L'];
+        addContainer.innerHTML = '';
+        letters.forEach(l => {
+          const div = document.createElement('div');
+          div.className = 'box-item';
+          div.innerHTML = `<div class="letter">${l}</div><input type="number" id="add_box_${l}" placeholder="0" min="0" step="1" value="">`;
+          addContainer.appendChild(div);
+        });
+      }
+      
+      const sellContainer = document.getElementById("sellBoxGrid");
+      if (sellContainer) {
+        const letters = ['A','B','C','D','E','L'];
+        sellContainer.innerHTML = '';
+        letters.forEach(l => {
+          const div = document.createElement('div');
+          div.className = 'box-item';
+          div.innerHTML = `<div class="letter">${l}</div><input type="number" id="sell_box_${l}" placeholder="0" min="0" step="1" value="">`;
+          sellContainer.appendChild(div);
+        });
+      }
+    }
+
+    function setupShiftButtons() {
+      const buttons = document.querySelectorAll('.shift-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSellShift = btn.getAttribute('data-shift');
+        });
+      });
+      document.querySelector('.shift-btn[data-shift="Morning"]').classList.add('active');
+    }
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const errorMsg = document.getElementById("errorMsg");
+      
+      if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+        isLoggedIn = true;
+        errorMsg.classList.remove("show");
+        document.getElementById("loginContainer").style.display = "none";
+        document.body.classList.add("dashboard-active");
+        document.getElementById("dashboard").classList.add("active");
+        // Show sticky footer after login
+        const stickyFooter = document.getElementById("stickyFooter");
+        if (stickyFooter) stickyFooter.style.display = "block";
+        loadAllData();
+        renderStockPanel();
+        renderHistoryTable();
+        updateSummaryStats();
+        updateInventoryTotal();
+        setupShiftButtons();
+      } else {
+        errorMsg.classList.add("show");
+        document.getElementById("password").value = "";
+      }
+    }
+
+    function logout() {
+      isLoggedIn = false;
+      document.getElementById("loginContainer").style.display = "flex";
+      document.body.classList.remove("dashboard-active");
+      document.getElementById("dashboard").classList.remove("active");
+      // Hide sticky footer on logout
+      const stickyFooter = document.getElementById("stickyFooter");
+      if (stickyFooter) stickyFooter.style.display = "none";
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+    }
+
+    function init() {
+      document.getElementById("loginBtn").addEventListener("click", login);
+      document.getElementById("logoutBtn").addEventListener("click", logout);
+      
+      document.getElementById("username").addEventListener("keypress", (e) => {
+        if (e.key === 'Enter') login();
+      });
+      document.getElementById("password").addEventListener("keypress", (e) => {
+        if (e.key === 'Enter') login();
+      });
+      
+      document.getElementById("addDate").value = new Date().toISOString().slice(0,10);
+      document.getElementById("sellDate").value = new Date().toISOString().slice(0,10);
+      
+      document.getElementById("addStockBtn").addEventListener("click", addStock);
+      document.getElementById("sellBtn").addEventListener("click", sellStock);
+      document.getElementById("resetStockBtn").addEventListener("click", resetStock);
+      document.getElementById("clearHistoryBtn").addEventListener("click", clearHistory);
+      
+      ['A','B','C','D','E','L'].forEach(id => {
+        const el = document.getElementById(`add_box_${id}`);
+        if (el) el.addEventListener("keypress", (e) => { if(e.key === 'Enter') addStock(); });
+        const sellEl = document.getElementById(`sell_box_${id}`);
+        if (sellEl) sellEl.addEventListener("keypress", (e) => { if(e.key === 'Enter') sellStock(); });
+      });
+      
+      buildBoxGrids();
+    }
+    
+    init();
+  </script>
+</body>
+</html>
